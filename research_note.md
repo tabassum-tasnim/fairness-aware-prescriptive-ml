@@ -42,7 +42,7 @@ The data, survey responses, group distinctions and effect models are invented. T
 
 ## Reproduction note
 
-The tables and figures in this revision use the independently reproduced December 2, 2026 run supplied by the project user. The saved CSVs were checked for capacity, parity, summary aggregation and paired-contrast consistency. Exact package versions on that Windows machine were not supplied; minor numerical differences from the initial run remain unexplained. The reported numbers refer to the committed result files, not a guarantee of bitwise reproduction on every environment. The original implementation and experimental design are unchanged.
+The tables and figures reflect the locally reproduced Windows run of December 2, 2026 (Python 3.12.3). The captured package inventory is available in `environment.txt`, with reproduction instructions and verification scope in `REPRODUCTION.md`. Saved CSVs were checked for capacity, parity, summary aggregation and paired-contrast consistency. Minor numerical differences from the initial run remain unexplained. The reported numbers refer to the committed result files, not a guarantee of bitwise reproduction across environments. The original implementation and experimental design are unchanged. The initial implementation and documentation were developed with generative AI assistance; the repository owner independently executed the experiment and analysis notebook.
 
 ## References
 
