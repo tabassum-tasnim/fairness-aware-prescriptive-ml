@@ -6,19 +6,20 @@ A reproducible synthetic policy-learning pilot. No real jobseekers, survey respo
 
 How do predicted need, predicted intervention benefit and preference-weighted objectives change capacity-constrained allocation? How sensitive is the fairness–utility trade-off to the intervention's accessibility?
 
-This pilot is motivated by the distinction between prediction and treatment choice (Athey & Wager, 2021) and fairness-aware heterogeneous treatment-effect estimation (Kim & Zubizarreta, 2023). It illustrates themes relevant to the LMU SODA prescriptive ML vacancy; it is not affiliated with LMU.
+This pilot is motivated by the distinction between prediction and treatment choice (Athey & Wager, 2021) and fairness-aware heterogeneous treatment-effect estimation (Kim & Zubizarreta, 2023). The study explores methodological questions relevant to prescriptive machine learning and fairness-aware decision-making. It is an independent portfolio project and is not affiliated with LMU.
 
 ## Reproduce
 
-Python 3.11+ recommended. From this directory:
+The reported run used Python 3.12.3 on Windows. From the repository root, create and activate a virtual environment before installing dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m unittest -v
 python experiment.py
+python verify_results.py
 ```
 
-The included notebook provides a guided analysis of the saved results. Run the experiment first to regenerate them. No GPU or API key is required. `--seeds 2` gives a quick check rather than the reported 12 replicates per scenario.
+The included notebook provides a guided analysis of the saved results. Run the experiment first to regenerate them, then open `analysis.ipynb`. No GPU or API key is required. For a quick smoke test, use `python experiment.py --seeds 2` in a separate working copy; this overwrites the result files in that copy, and `verify_results.py` expects the full 12-seed run.
 
 ## Design
 
@@ -43,7 +44,7 @@ These are means across 12 simulation seeds per scenario, using oracle effects fo
 
 ## Reproduction status
 
-The included notebook and results come from the user’s independently reproduced Windows run on December 2, 2026. The original code is unchanged. Exact installed package versions were not provided. To record your own environment, run `python -m pip freeze > environment.txt` after installing the requirements. To validate the saved CSVs without retraining, run `python verify_results.py`.
+The committed notebook, tables and figures reflect a local reproduction on Windows on December 2, 2026, using Python 3.12.3. The captured package inventory is available in [`environment.txt`](environment.txt); core library versions and verification scope are documented in [`REPRODUCTION.md`](REPRODUCTION.md). The implementation is unchanged from the reproduced experiment. To validate the committed CSVs without retraining, run `python verify_results.py`. The dependency inventory records the local environment but does not guarantee bitwise agreement across platforms.
 
 ## Files
 
@@ -55,6 +56,8 @@ The included notebook and results come from the user’s independently reproduce
 - `results/`: outputs from the 24 scenario-seed evaluations
 - `verify_results.py`: consistency checks for the saved result tables
 - `REPRODUCTION.md`: checks, scope and environment notes
+- `environment.txt`: captured package inventory from the local Python environment
+- `requirements.txt`: minimum dependencies for a fresh environment
 
 ## Research references
 
@@ -64,4 +67,7 @@ The included notebook and results come from the user’s independently reproduce
 
 ## Boundaries
 
-All coefficients and groups are artificial. The simulator encodes a scenario where some high-need individuals benefit less from the particular intervention, then changes accessibility. This is an assumption, not a discovery about any demographic group. Equal allocation rates are one possible constraint, not a universal definition of fairness. The fixed budget assumes identical intervention costs and does not model capacity expansion, interference or uncertainty in an actual labor market. Estimation uses a randomized trial setting; observational identification and external validation are not addressed. Survey weighting is an illustrative normative choice, not a validated social welfare function. No human subjects data have been collected. Before using the instrument with people, obtain appropriate ethics review and consent and validate comprehension and design. This project was developed with AI assistance; review and reproduce the code before presenting it as your work.
+All coefficients and groups are artificial. The simulator encodes a scenario where some high-need individuals benefit less from the particular intervention, then changes accessibility. This is an assumption, not a discovery about any demographic group. Equal allocation rates are one possible constraint, not a universal definition of fairness. The fixed budget assumes identical intervention costs and does not model capacity expansion, interference or uncertainty in an actual labor market. Estimation uses a randomized trial setting; observational identification and external validation are not addressed. Survey weighting is an illustrative normative choice, not a validated social welfare function. No human subjects data have been collected. Before using the instrument with people, obtain appropriate ethics review and consent and validate comprehension and design. 
+## Development and reproducibility disclosure
+
+The initial implementation and research documentation were developed with generative AI assistance. The repository owner independently executed the experiment and analysis notebook locally. The committed results were subsequently checked for internal consistency. This is a methodological portfolio pilot, not peer-reviewed research or evidence from an actual labor-market intervention.
